@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp mời lễ tốt nghiệp</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --pink:#ff9eb5;
+  --bg:linear-gradient(180deg,#fff0f5,#ffe4e1);
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  font-family:'Quicksand',sans-serif;
+  background:var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ===== PAGE ===== */
+.page-container{
+  width:100%;
+  height:100svh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+.hidden{display:none!important}
+
+/* ===== COVER ===== */
+#cover-page{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+}
+
+.envelope-box{
+  background:#ffe4ee;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(255,120,160,.35);
+  animation:pulse 2s infinite;
+  cursor:pointer;
+}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.envelope-img{width:220px;max-width:80vw}
+.tap-text{margin-top:14px;color:#777}
+
+/* ===== MUSIC ===== */
+.music-btn{
+  position:fixed;
+  top:14px;
+  right:14px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 10px rgba(255,107,156,.3);
+  font-size:18px;
+  opacity:0;
+  z-index:1000;
+}
+
+/* ===== CARD ===== */
+#graduation-page{
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card-frame{
+  background:#fff;
+  width:92vw;
+  max-width:420px;
+  height:92svh;
+  max-height:720px;
+  border-radius:22px;
+  padding:20px 18px;
+  box-shadow:0 15px 40px rgba(255,150,180,.35);
+  outline:2px dashed var(--pink);
+  outline-offset:-8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.card-scale{
+  transform:scale(1);
+  transform-origin:center;
+}
+
+/* ===== CONTENT ===== */
+.card-content{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+/* ===== TITLE ===== */
+.main-title{
+  font-family:'Great Vibes',cursive;
+  color:var(--pink);
+  line-height:1.1;
+}
+.title-line-1{font-size:22px}
+.title-line-2{font-size:32px}
+
+/* ===== NAME ===== */
+.student-name{
+  font-family:'Cinzel',serif;
+  font-size:22px;
+  letter-spacing:2px;
+  color:var(--black);
+}
+
+/* ===== IMAGE ===== */
+.chibi-image{
+  width:150px;
+  filter:drop-shadow(0 0 10px var(--pink));
+}
+
+/* ===== DATE ===== */
+.date-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:12px;
+}
+.date-day{
+  font-family:'Cinzel',serif;
+  font-size:34px;
+  color:var(--pink);
+  border-bottom:2px solid var(--pink);
+}
+.date-year{
+  margin-top:4px;
+  font-family:'Cinzel',serif;
+}
+
+/* ===== FOOTER ===== */
+.location{font-size:14px;color:#666}
+.footer{
+  font-size:13px;
+  color:#888;
+  font-style:italic;
+  border-top:1px solid #eee;
+  padding-top:10px;
+  width:85%;
+}
+
+/* ===== FADE ===== */
+.fade{opacity:0;transform:translateY(10px);transition:.6s}
+.show{opacity:1;transform:none}
+
+/* ===== PC ===== */
+@media(min-width:768px){
+  .card-frame{
+    height:auto;
+    padding:40px;
+  }
+}
+
+/* ===== SNOW ===== */
+#snowCanvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* ===== CHRISTMAS TREE ===== */
+#tree{
+  position:absolute;
+  bottom:10px;
+  right:20px;
+  font-size:30px;   /* điều chỉnh kích thước cây */
+  z-index:10;
+  animation: swing 2s infinite alternate; /* optional: lắc nhẹ cho sinh động */
+}
+
+@keyframes swing{
+  0%{transform:rotate(-5deg);}
+  50%{transform:rotate(5deg);}
+  100%{transform:rotate(-5deg);}
+}
+
+
+
+.tree-light{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:yellow;
+  animation:blink 1s infinite alternate;
+}
+
+@keyframes blink{
+  0%{opacity:0}
+  50%{opacity:1}
+  100%{opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3">
+</audio>
+<div class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</div>
+
+<div class="page-container">
+
+<div id="cover-page">
+  <div class="envelope-box" onclick="openEnvelope()">
+    <img src="envelope.png" class="envelope-img">
+  </div>
+  <div class="tap-text">Chạm để mở thư 💌</div>
+</div>
+
+<div id="graduation-page" class="hidden">
+  <div class="card-frame card-scale" id="cardScale">
+    <div class="card-content">
+
+      <div class="main-title" id="mainTitle"></div>
+
+      <div class="student-name fade"><b>TRẦN THỊ LÊ NHƯ</b></div>
+
+      <img src="graduate.png" class="chibi-image fade">
+
+      <div class="fade">
+        <div class="date-row">
+          <div>CHỦ NHẬT<br>THÁNG 12</div>
+          <div class="date-day">27</div>
+          <div>09:00 AM</div>
+        </div>
+        <div class="date-year">2025</div>
+      </div>
+
+      <div class="location fade">📍 Trường Cao Đẳng Đại Việt Sài Gòn</div>
+
+      <div class="footer fade">
+        Hy vọng bạn sẽ là một phần trong
+        những bức ảnh thanh xuân của mình 💗
+      </div>
+
+      <!-- Christmas tree -->
+<div id="tree">🎄</div>
+
+  </div>
+</div>
+
+</div>
+
+<!-- Snow canvas -->
+<canvas id="snowCanvas"></canvas>
+
+<script>
+const music=document.getElementById("bgMusic");
+const btn=document.getElementById("musicBtn");
+
+function openEnvelope(){
+  document.getElementById("cover-page").classList.add("hidden");
+  document.getElementById("graduation-page").classList.remove("hidden");
+  btn.style.opacity=1;
+  music.play();
+  writeTitle();
+  scaleCard();
+}
+
+function writeTitle(){
+  document.getElementById("mainTitle").innerHTML=
+    '<div class="title-line-1">Thư Mời Tham Dự</div>'+
+    '<div class="title-line-2">Lễ Tốt Nghiệp</div>';
+  document.querySelectorAll(".fade").forEach((el,i)=>{
+    setTimeout(()=>el.classList.add("show"),i*700);
+  });
+}
+
+/* SCALE CARD nếu màn thấp */
+function scaleCard(){
+  const card=document.getElementById("cardScale");
+  const h=window.innerHeight;
+  if(h<700){
+    card.style.transform="scale(0.9)";
+  }
+  if(h<600){
+    card.style.transform="scale(0.85)";
+  }
+}
+
+function toggleMusic(){
+  if(music.paused){music.play()}else{music.pause()}
+}
+
+/* ===== Snow effect ===== */
+const canvas = document.getElementById("snowCanvas");
+const ctx = canvas.getContext("2d");
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+window.addEventListener("resize",()=>{
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+});
+
+const numFlakes = 80;
+const flakes = [];
+
+for(let i=0;i<numFlakes;i++){
+  flakes.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*4+1,
+    d:Math.random()*1
+  });
+}
+
+function drawSnow(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="white";
+  ctx.beginPath();
+  for(let i=0;i<numFlakes;i++){
+    let f = flakes[i];
+    ctx.moveTo(f.x,f.y);
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true);
+  }
+  ctx.fill();
+  moveSnow();
+}
+
+let angle = 0;
+function moveSnow(){
+  angle += 0.01;
+  for(let i=0;i<numFlakes;i++){
+    let f = flakes[i];
+    f.y += Math.pow(f.d,2)+1;
+    f.x += Math.sin(angle)*2;
+    if(f.y>h){
+      flakes[i] = {x:Math.random()*w, y:0, r:f.r, d:f.d};
+    }
+  }
+}
+
+setInterval(drawSnow,25);
+</script>
+
+</body>
+</html>
