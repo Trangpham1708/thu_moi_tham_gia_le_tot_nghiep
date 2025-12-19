@@ -78,6 +78,7 @@ body{
   font-size:18px;
   opacity:0;
   z-index:1000;
+  cursor:pointer;
 }
 
 /* ===== CARD ===== */
@@ -118,7 +119,7 @@ body{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:10px;
+  gap:12px;
 }
 
 /* ===== TITLE ===== */
@@ -135,7 +136,6 @@ body{
   font-family:'Cinzel',serif;
   font-size:22px;
   letter-spacing:2px;
-  color:var(--black);
 }
 
 /* ===== IMAGE ===== */
@@ -173,9 +173,16 @@ body{
   width:85%;
 }
 
-/* ===== FADE ===== */
-.fade{opacity:0;transform:translateY(10px);transition:.6s}
-.show{opacity:1;transform:none}
+/* ===== DROP FROM TOP EFFECT ===== */
+.fade{
+  opacity:0;
+  transform:translateY(-40px);
+}
+.show{
+  opacity:1;
+  transform:translateY(0);
+  transition:all 1.6s cubic-bezier(.25,.8,.25,1);
+}
 
 /* ===== PC ===== */
 @media(min-width:768px){
@@ -188,10 +195,7 @@ body{
 /* ===== SNOW ===== */
 #snowCanvas{
   position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
+  inset:0;
   pointer-events:none;
   z-index:999;
 }
@@ -201,32 +205,13 @@ body{
   position:absolute;
   bottom:10px;
   right:20px;
-  font-size:30px;   /* điều chỉnh kích thước cây */
-  z-index:10;
-  animation: swing 2s infinite alternate; /* optional: lắc nhẹ cho sinh động */
+  font-size:30px;
+  animation:swing 2s infinite alternate;
 }
-
 @keyframes swing{
-  0%{transform:rotate(-5deg);}
-  50%{transform:rotate(5deg);}
-  100%{transform:rotate(-5deg);}
-}
-
-
-
-.tree-light{
-  position:absolute;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:yellow;
-  animation:blink 1s infinite alternate;
-}
-
-@keyframes blink{
-  0%{opacity:0}
-  50%{opacity:1}
-  100%{opacity:0}
+  0%{transform:rotate(-5deg)}
+  50%{transform:rotate(5deg)}
+  100%{transform:rotate(-5deg)}
 }
 </style>
 </head>
@@ -236,10 +221,12 @@ body{
 <audio id="bgMusic" loop>
   <source src="music.mp3">
 </audio>
+
 <div class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</div>
 
 <div class="page-container">
 
+<!-- COVER -->
 <div id="cover-page">
   <div class="envelope-box" onclick="openEnvelope()">
     <img src="envelope.png" class="envelope-img">
@@ -247,11 +234,15 @@ body{
   <div class="tap-text">Chạm để mở thư 💌</div>
 </div>
 
+<!-- CARD -->
 <div id="graduation-page" class="hidden">
   <div class="card-frame card-scale" id="cardScale">
     <div class="card-content">
 
-      <div class="main-title" id="mainTitle"></div>
+      <div class="main-title">
+        <div class="title-line-1 fade">Thư Mời Tham Dự</div>
+        <div class="title-line-2 fade">Lễ Tốt Nghiệp</div>
+      </div>
 
       <div class="student-name fade"><b>TRẦN THỊ LÊ NHƯ</b></div>
 
@@ -261,120 +252,105 @@ body{
         <div class="date-row">
           <div>THỨ BẢY<br>THÁNG 12</div>
           <div class="date-day">27</div>
-          <div>⏰09:00 AM</div>
+          <div>⏰15:00 PM</div>
         </div>
         <div class="date-year">2025</div>
       </div>
 
-      <div class="location fade">📍 Dinh Độc Lập -135 Nam Kỳ Khởi Nghĩa, phường Bến Thành, TP. Hồ Chí Minh.</div>
-
-      <div class="footer fade">
-        Hy vọng bạn sẽ là một phần trong
-        những bức ảnh thanh xuân của mình 💗<br>
-        📞Lê Như: 0394574786
+      <div class="location fade">
+        📍 Dinh Độc Lập - 135 Nam Kỳ Khởi Nghĩa, phường Bến Thành, TP. Hồ Chí Minh.
       </div>
 
-      <!-- Christmas tree -->
-<div id="tree">🎄</div>
+      <div class="footer fade">
+        Hy vọng bạn sẽ là một phần trong<br>
+        những bức ảnh thanh xuân của mình 💗<br>
+        📞 Lê Như: 0394574786
+      </div>
 
+      <div id="tree">🎄</div>
+
+    </div>
   </div>
 </div>
 
 </div>
 
-<!-- Snow canvas -->
 <canvas id="snowCanvas"></canvas>
 
 <script>
-const music=document.getElementById("bgMusic");
-const btn=document.getElementById("musicBtn");
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
 
 function openEnvelope(){
   document.getElementById("cover-page").classList.add("hidden");
   document.getElementById("graduation-page").classList.remove("hidden");
-  btn.style.opacity=1;
+  btn.style.opacity = 1;
   music.play();
-  writeTitle();
+  showText();
   scaleCard();
 }
 
-function writeTitle(){
-  document.getElementById("mainTitle").innerHTML=
-    '<div class="title-line-1">Thư Mời Tham Dự</div>'+
-    '<div class="title-line-2">Lễ Tốt Nghiệp</div>';
-  document.querySelectorAll(".fade").forEach((el,i)=>{
-    setTimeout(()=>el.classList.add("show"),i*700);
+function showText(){
+  document.querySelectorAll(".fade").forEach((el, i) => {
+    setTimeout(() => el.classList.add("show"), i * 1100);
   });
-}
-
-/* SCALE CARD nếu màn thấp */
-function scaleCard(){
-  const card=document.getElementById("cardScale");
-  const h=window.innerHeight;
-  if(h<700){
-    card.style.transform="scale(0.9)";
-  }
-  if(h<600){
-    card.style.transform="scale(0.85)";
-  }
 }
 
 function toggleMusic(){
-  if(music.paused){music.play()}else{music.pause()}
+  music.paused ? music.play() : music.pause();
 }
 
-/* ===== Snow effect ===== */
+/* SCALE CARD */
+function scaleCard(){
+  const card = document.getElementById("cardScale");
+  const h = window.innerHeight;
+  if(h < 700) card.style.transform = "scale(0.9)";
+  if(h < 600) card.style.transform = "scale(0.85)";
+}
+
+/* ===== SNOW EFFECT ===== */
 const canvas = document.getElementById("snowCanvas");
 const ctx = canvas.getContext("2d");
-let w = canvas.width = window.innerWidth;
-let h = canvas.height = window.innerHeight;
+let w = canvas.width = innerWidth;
+let h = canvas.height = innerHeight;
 
-window.addEventListener("resize",()=>{
-  w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
+addEventListener("resize",()=>{
+  w = canvas.width = innerWidth;
+  h = canvas.height = innerHeight;
 });
 
-const numFlakes = 80;
-const flakes = [];
-
-for(let i=0;i<numFlakes;i++){
-  flakes.push({
-    x:Math.random()*w,
-    y:Math.random()*h,
-    r:Math.random()*4+1,
-    d:Math.random()*1
-  });
-}
-
-function drawSnow(){
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle="white";
-  ctx.beginPath();
-  for(let i=0;i<numFlakes;i++){
-    let f = flakes[i];
-    ctx.moveTo(f.x,f.y);
-    ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true);
-  }
-  ctx.fill();
-  moveSnow();
-}
+const flakes = Array.from({length:80},()=>({
+  x:Math.random()*w,
+  y:Math.random()*h,
+  r:Math.random()*4+1,
+  d:Math.random()
+}));
 
 let angle = 0;
-function moveSnow(){
-  angle += 0.01;
-  for(let i=0;i<numFlakes;i++){
-    let f = flakes[i];
-    f.y += Math.pow(f.d,2)+1;
-    f.x += Math.sin(angle)*2;
-    if(f.y>h){
-      flakes[i] = {x:Math.random()*w, y:0, r:f.r, d:f.d};
+function snow(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="#fff";
+  ctx.beginPath();
+
+  flakes.forEach(f=>{
+    ctx.moveTo(f.x,f.y);
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+
+    f.y += Math.pow(f.d, 2) + 1;   // ✅ FIX LỖI
+    f.x += Math.sin(angle) * 2;
+
+    if(f.y > h){
+      f.y = 0;
+      f.x = Math.random() * w;
     }
-  }
+  });
+
+  ctx.fill();
+  angle += 0.01;
 }
 
-setInterval(drawSnow,25);
+setInterval(snow,25);
 </script>
 
 </body>
 </html>
-
